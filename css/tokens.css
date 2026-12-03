@@ -1,0 +1,88 @@
+/* pdfland 07 — «Лагуна». Токены сняты с оригинала (Behance, макет 1440). */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,900&display=swap");
+
+:root {
+  /* Цвета */
+  --c-blue: #1560f8;          /* фирменный синий: карточки, кнопки, иконки */
+  --c-blue-ink: #1560f8;      /* синий текст (подписи в меню, метро) */
+  --c-blue-deep: #1a57d5;     /* синие карточки преимуществ (под точечной текстурой) */
+  --c-cyan: #12e6f4;          /* бегущая строка (под текстурой воды) */
+  --c-peach: #fcdbad;         /* кнопки «персик», левый край */
+  --c-peach-2: #fee8c8;       /* кнопки «персик», правый край */
+  --c-peach-card: #f9e3d8;    /* карточки преимуществ */
+  --c-pink-bg: #fef9fa;       /* фон блока «О нас» */
+  --c-sand-bg: #f8f4f0;       /* фон блока меню */
+  --c-line: #e8e4e1;          /* разделители в меню */
+  --c-white: #ffffff;
+  --c-ink: #1e1e1e;           /* заголовки */
+  --c-text: #0f0f0f;          /* основной текст */
+  --c-text-soft: #3b3b3b;     /* «ПЛЯЖ» на фото */
+
+  /* Шрифт: оригинал набран геометрическим гротеском, ближайший — Montserrat */
+  --f-base: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --w-body: 500;
+  --w-caps: 600;
+  --w-bold: 700;
+  --w-heavy: 800;
+  --w-black: 900;
+
+  /* Шкала текста (десктоп 1440) */
+  --fs-display: 92px;   /* ПЛЯЖ */
+  --fs-h2: 60px;        /* заголовки секций */
+  --fs-stat: 69px;      /* 600 / 12 / 3 */
+  --fs-sub: 32px;       /* подзаголовки секций */
+  --fs-lead: 20px;
+  --fs-body-l: 18px;
+  --fs-body: 16px;
+  --fs-body-s: 15px;
+  --fs-caps: 15px;      /* меню, кнопки */
+  --fs-small: 13px;
+
+  /* Отступы и радиусы */
+  --page-pad: 17px;
+  --gap: 15px;
+  --r-xs: 3px;
+  --r-s: 16px;
+  --r-m: 22px;
+  --r-l: 37px;
+  --r-xl: 49px;
+  --r-pill: 999px;
+
+  /* Тени */
+  --sh-photo: 0 8px 22px rgba(10, 20, 60, 0.18);
+  --sh-soft: 0 4px 14px rgba(10, 20, 60, 0.08);
+
+  /* Движение */
+  --t-fast: 0.2s;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (max-width: 1199px) {
+  :root {
+    --fs-display: 72px;
+    --fs-h2: 44px;
+    --fs-stat: 54px;
+    --fs-sub: 26px;
+    --fs-body-l: 17px;
+    --page-pad: 14px;
+    --r-xl: 36px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --fs-display: 64px;
+    --fs-h2: 34px;
+    --fs-stat: 44px;
+    --fs-sub: 21px;
+    --fs-lead: 17px;
+    --fs-body-l: 16px;
+    --fs-body: 15px;
+    --fs-body-s: 14px;
+    --fs-caps: 14px;
+    --page-pad: 10px;
+    --gap: 10px;
+    --r-m: 20px;
+    --r-xl: 28px;
+  }
+}

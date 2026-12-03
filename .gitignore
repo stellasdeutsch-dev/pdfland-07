@@ -1,0 +1,7 @@
+# Скриншоты Behance и картинки с оригиналом (бренд и работа дизайнера) остаются только локально
+source/
+check/07_source_full_1440.png
+check/07_compare.jpg
+check/07_diff.png
+.DS_Store
+__pycache__/

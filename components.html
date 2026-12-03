@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Компоненты — Лагуна</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%231560f8%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    /* Только для витрины: раскладка и статичные копии состояний hover / active */
+    body { background: #fff; }
+    .sc { max-width: 1200px; margin: 0 auto; padding: 40px 20px 80px; display: grid; gap: 56px; }
+    .sc > * { min-width: 0; }
+    .sc .marquee { overflow: hidden; }
+    .sc .burger { display: grid; }
+    .sc h2 { font: 800 28px/1.2 var(--f-base); color: var(--c-ink); margin-bottom: 18px; }
+    .sc h3 { font: 600 13px/1.3 var(--f-base); color: #777; margin: 18px 0 10px; }
+    .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+    .cell { display: grid; gap: 8px; justify-items: start; }
+    .cell > small { font: 500 12px/1.3 var(--f-base); color: #888; }
+    .sw { width: 150px; }
+    .sw i { display: block; height: 72px; border-radius: 14px; border: 1px solid rgba(0,0,0,.08); }
+    .sw b { display: block; margin-top: 8px; font: 600 13px/1.3 var(--f-base); }
+    .sw code { font: 500 12px/1.3 ui-monospace, monospace; color: #666; }
+    .dark { background: var(--c-blue); padding: 24px; border-radius: 22px; }
+    .icons .icon { width: 30px; height: 30px; color: var(--c-blue); }
+    .poster-demo { width: 260px; }
+    .dishes { max-width: 520px; list-style: none; padding: 0; }
+    .is-hover.btn--peach { box-shadow: 0 8px 22px rgba(252, 196, 120, 0.55); transform: translateY(-2px); }
+    .is-hover.btn--blue { background: #0b4fd8; transform: translateY(-2px); }
+    .is-hover.btn--outline { color: var(--c-white); background: var(--c-blue); }
+    .is-active.btn { transform: translateY(1px) scale(0.99); }
+    .is-hover.icon-btn { background: var(--c-blue); color: var(--c-white); }
+    .is-hover.arrow-btn { background: var(--c-blue); color: var(--c-white); transform: rotate(-45deg); }
+    .is-hover.nav__link { color: var(--c-blue); }
+    .is-hover.nav__link::after { transform: scaleX(1); }
+    .is-hover.feature { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(20, 40, 90, 0.14); }
+    .is-hover.polaroid { box-shadow: 0 16px 34px rgba(10, 20, 60, 0.26); }
+    .is-hover.poster__card { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(10, 20, 60, 0.2); }
+    .is-hover.dish { background: rgba(21, 96, 248, 0.04); }
+    .is-hover.burger { background: rgba(21, 96, 248, 0.1); }
+  </style>
+</head>
+<body>
+<main class="sc">
+  <header>
+    <h1 class="heading__main" style="font-size:44px">Компоненты</h1>
+    <p class="heading__sub">Лагуна · копия лендинга, все состояния на одной странице</p>
+  </header>
+
+  <section>
+    <h2>Цвета</h2>
+    <div class="row">
+      <div class="sw"><i style="background:var(--c-blue)"></i><b>Синий</b><code>--c-blue #1560f8</code></div>
+      <div class="sw"><i style="background:var(--c-blue-deep)"></i><b>Синий глубокий</b><code>--c-blue-deep #1a57d5</code></div>
+      <div class="sw"><i style="background:var(--c-cyan)"></i><b>Бирюзовый</b><code>--c-cyan #12e6f4</code></div>
+      <div class="sw"><i style="background:linear-gradient(90deg,var(--c-peach),var(--c-peach-2))"></i><b>Персик</b><code>--c-peach → --c-peach-2</code></div>
+      <div class="sw"><i style="background:var(--c-peach-card)"></i><b>Карточка</b><code>--c-peach-card #f9e3d8</code></div>
+      <div class="sw"><i style="background:var(--c-pink-bg)"></i><b>Фон «О нас»</b><code>--c-pink-bg #fef9fa</code></div>
+      <div class="sw"><i style="background:var(--c-sand-bg)"></i><b>Фон меню</b><code>--c-sand-bg #f8f4f0</code></div>
+      <div class="sw"><i style="background:var(--c-line)"></i><b>Линия</b><code>--c-line #e8e4e1</code></div>
+      <div class="sw"><i style="background:var(--c-ink)"></i><b>Заголовки</b><code>--c-ink #1e1e1e</code></div>
+      <div class="sw"><i style="background:var(--c-text)"></i><b>Текст</b><code>--c-text #0f0f0f</code></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Типографика · Montserrat</h2>
+    <div class="cell"><small>Дисплей 92 / 900</small><span style="font:900 var(--fs-display)/1 var(--f-base);color:var(--c-text-soft)">ПЛЯЖ</span></div>
+    <div class="cell"><small>Заголовок секции 60 / 900 и подзаголовок 32 / 600</small><span class="heading__main">МЕНЮ MARINA</span><span class="heading__sub">ресторана на набережной</span></div>
+    <div class="cell"><small>Цифры 69 / 900</small><span><span class="stat__num">600<span class="stat__unit">м²</span></span></span></div>
+    <div class="cell"><small>Текст 16 / 500</small><p style="max-width:520px;font-size:var(--fs-body);line-height:1.5">Уютное место на свежем воздухе, где можно насладиться вкусной едой, красивым видом на воду, а также искупаться в подогреваемых бассейнах.</p></div>
+    <div class="cell"><small>Подписи капсом 15 / 600 (набраны капсом в источнике)</small><span style="font:600 var(--fs-caps)/1.2 var(--f-base)">ЗАБРОНИРОВАТЬ СТОЛ</span></div>
+  </section>
+
+  <section>
+    <h2>Иконки</h2>
+    <div class="row icons">
+      <div class="cell"><span class="icon icon--pin"></span><small>pin</small></div>
+      <div class="cell"><span class="icon icon--heart"></span><small>heart</small></div>
+      <div class="cell"><span class="icon icon--cutlery"></span><small>cutlery</small></div>
+      <div class="cell"><span class="icon icon--expand"></span><small>expand</small></div>
+      <div class="cell"><span class="icon icon--waves"></span><small>waves</small></div>
+      <div class="cell"><span class="icon icon--arrow-ur"></span><small>arrow-up-right</small></div>
+      <div class="cell"><span class="icon icon--arrow-r"></span><small>arrow-right</small></div>
+      <div class="cell"><span class="icon icon--telegram"></span><small>telegram</small></div>
+      <div class="cell"><span class="icon icon--whatsapp"></span><small>whatsapp</small></div>
+      <div class="cell"><span class="icon icon--instagram"></span><small>instagram</small></div>
+      <div class="cell"><span class="icon icon--burger"></span><small>burger</small></div>
+      <div class="cell"><span class="icon icon--close"></span><small>close</small></div>
+      <div class="cell"><span class="icon icon--doc"></span><small>document</small></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Кнопки</h2>
+    <h3>Персиковая</h3>
+    <div class="row">
+      <div class="cell"><a class="btn btn--peach" href="#" style="min-height:62px;padding:0 44px">ЗАБРОНИРОВАТЬ СТОЛ</a><small>обычная</small></div>
+      <div class="cell"><a class="btn btn--peach is-hover" href="#" style="min-height:62px;padding:0 44px">ЗАБРОНИРОВАТЬ СТОЛ</a><small>наведение</small></div>
+      <div class="cell"><a class="btn btn--peach is-active" href="#" style="min-height:62px;padding:0 44px">ЗАБРОНИРОВАТЬ СТОЛ</a><small>нажатие</small></div>
+    </div>
+    <h3>Синяя и контурная (афиша)</h3>
+    <div class="row">
+      <div class="cell"><a class="btn btn--blue" href="#">КУПИТЬ БИЛЕТ</a><small>обычная</small></div>
+      <div class="cell"><a class="btn btn--blue is-hover" href="#">КУПИТЬ БИЛЕТ</a><small>наведение</small></div>
+      <div class="cell"><a class="btn btn--outline" href="#">VIP МЕСТА</a><small>обычная</small></div>
+      <div class="cell"><a class="btn btn--outline is-hover" href="#">VIP МЕСТА</a><small>наведение</small></div>
+    </div>
+    <h3>Круглые</h3>
+    <div class="row">
+      <div class="cell"><a class="icon-btn" href="#" aria-label="Telegram"><span class="icon icon--telegram"></span></a><small>обычная</small></div>
+      <div class="cell"><a class="icon-btn is-hover" href="#" aria-label="Telegram"><span class="icon icon--telegram"></span></a><small>наведение</small></div>
+      <div class="cell"><span class="arrow-btn"><span class="icon icon--arrow-r"></span></span><small>стрелка</small></div>
+      <div class="cell"><span class="arrow-btn is-hover"><span class="icon icon--arrow-r"></span></span><small>наведение</small></div>
+      <div class="cell"><button class="burger" type="button" aria-label="Меню"><span class="icon icon--burger"></span></button><small>меню</small></div>
+      <div class="cell"><button class="burger is-hover" type="button" aria-label="Меню"><span class="icon icon--burger"></span></button><small>наведение</small></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Навигация и метки</h2>
+    <nav class="nav row" aria-label="Пример навигации">
+      <a class="nav__link" href="#" aria-current="true">МЕРОПРИЯТИЯ</a>
+      <a class="nav__link" href="#">МЕНЮ</a>
+      <a class="nav__link is-hover" href="#">О ПРОЕКТЕ</a>
+      <a class="nav__link" href="#">КОНТАКТЫ</a>
+    </nav>
+    <p class="cell"><small>текущий пункт · обычный · наведение · обычный</small></p>
+    <div class="row" style="margin-top:18px">
+      <span class="tag"><span class="icon icon--waves"></span>СОБСТВЕННЫЙ ПРИЧАЛ</span>
+      <span class="metro"><span class="icon icon--pin"></span>м. речной вокзал</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Карточки преимуществ</h2>
+    <div class="row" style="align-items:stretch">
+      <article class="feature" style="--pl:26px;width:340px;padding:28px 26px"><h3 class="feature__title"><span class="icon icon--pin"></span>ЛОКАЦИИ</h3><p class="feature__text">4 подогреваемых бассейна общей площадью 575 м², температура воды 27 градусов</p></article>
+      <article class="feature is-hover" style="--pl:26px;width:340px;padding:28px 26px"><h3 class="feature__title"><span class="icon icon--cutlery"></span>РЕСТОРАН MARINA</h3><p class="feature__text">Наведение: карточка поднимается, появляется тень</p></article>
+      <article class="feature feature--blue" style="--pl:26px;width:340px;padding:28px 26px"><h3 class="feature__title"><span class="icon icon--heart"></span>УДОБСТВО</h3><p class="feature__text">Комфортабельная мебель (шезлонги, кровати, гамаки), размещение до 700 гостей</p></article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Фото-полароид</h2>
+    <div class="row">
+      <div class="cell"><figure class="polaroid" style="width:240px;padding:12px"><img src="assets/img/07_img_03.webp" width="415" height="541" alt="Концерт на открытой сцене"></figure><small>обычное</small></div>
+      <div class="cell"><figure class="polaroid is-hover" style="width:240px;padding:12px;transform:rotate(-4deg)"><img src="assets/img/07_img_05.webp" width="473" height="333" alt="Коктейли у бассейна"></figure><small>наведение, с наклоном</small></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Афиша</h2>
+    <div class="row" style="align-items:start">
+      <article class="poster poster-demo">
+        <a class="poster__card" href="#" aria-label="20 июня, Марк Стоун">
+          <img class="poster__img" src="assets/img/07_img_27.webp" width="438" height="720" alt="">
+          <span class="poster__body poster__body--1"><span class="poster__date">20 ИЮНЯ</span><span class="poster__brand">ЛАГУНА</span><span class="poster__title">МАРК<br>СТОУН</span><span class="poster__info"><span>Открытие дверей 16:00<br>Начало 21:00</span><span>Резерв столов<br>+7 (495) 000-00-00</span></span></span>
+          <span class="arrow-btn poster__arrow"><span class="icon icon--arrow-r"></span></span>
+        </a>
+        <div class="poster__buttons"><a class="btn btn--blue" href="#">КУПИТЬ БИЛЕТ</a><a class="btn btn--outline" href="#">VIP МЕСТА</a></div>
+      </article>
+      <article class="poster poster-demo">
+        <a class="poster__card is-hover" href="#" aria-label="11 июля, Лира">
+          <img class="poster__img" src="assets/img/07_img_30.webp" width="438" height="720" alt="">
+          <span class="poster__body poster__body--4"><span class="poster__date">11 ИЮЛЯ</span><span class="poster__kicker">КОНЦЕРТ</span><span class="poster__title">ЛИРА</span><span class="poster__info"><span>Билеты на сайте</span><span>Открытие дверей 18:00</span></span></span>
+          <span class="arrow-btn poster__arrow is-hover"><span class="icon icon--arrow-r"></span></span>
+        </a>
+        <p class="cell"><small>наведение</small></p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Строка меню</h2>
+    <ul class="dishes">
+      <li class="dish"><span class="dish__name">Севиче из дорадо</span><span class="dish__notes">лайм · авокадо · халапеньо</span><span class="dish__price">890</span></li>
+      <li class="dish is-hover"><span class="dish__name">Буррата с томатами (наведение)</span><span class="dish__notes">херес · базилик · фокачча</span><span class="dish__price">980</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Бегущая строка</h2>
+    <div class="marquee" style="height:81px">
+      <div class="marquee__track">
+        <span class="marquee__item"><span class="marquee__brand">Лагуна.</span><span class="icon icon--arrow-ur marquee__arrow"></span><span class="marquee__text">ПЛЯЖ • БАССЕЙН • РЕСТОРАН</span></span>
+        <span class="marquee__item"><span class="marquee__brand">Лагуна.</span><span class="icon icon--arrow-ur marquee__arrow"></span><span class="marquee__text">ПЛЯЖ • БАССЕЙН • РЕСТОРАН</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Подвал</h2>
+    <div class="dark row" style="align-items:start;gap:48px">
+      <div class="footer-col"><p class="footer-col__title">НАВИГАЦИЯ</p><ul class="footer-col__links"><li><a href="#">Мероприятия</a></li><li><a href="#">Меню</a></li></ul></div>
+      <div class="footer-col"><p class="footer-col__title">КОНТАКТЫ</p><a class="footer-phone" href="tel:+74950000000">+7 (495) 000-00-00</a></div>
+      <div class="footer-col"><p class="footer-legal">© 2026 · ЛАГУНА · ВСЕ ПРАВА ЗАЩИЩЕНЫ<br><a href="#">ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ</a></p><a class="dev-badge" href="#"><span class="dev-badge__mark" aria-hidden="true"></span>Разработка сайта</a></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
